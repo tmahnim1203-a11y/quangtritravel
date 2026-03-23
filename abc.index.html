@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du lịch Quảng Trị - It's Time to Travel</title>
+    <style>
+        /* PHẦN CÀI ĐẶT CHUNG */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* THANH ĐIỀU HƯỚNG */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px); /* Làm mờ nền menu cho sang trọng */
+            padding: 15px 10%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #264653;
+            margin-left: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: #2a9d8f;
+        }
+
+        /* PHẦN TRANG CHỦ (HERO SECTION) - ĐÃ TỐI ƯU */
+        #home {
+            height: 100vh;
+            /* Thay link ảnh tại đây: Tôi đã chọn 1 ảnh phong cảnh thiên nhiên hùng vĩ */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-text h2 {
+            font-size: 2rem;
+            color: #e9c46a;
+            font-style: italic;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-text h1 {
+            font-size: 6rem;
+            letter-spacing: 15px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 5px 5px 15px rgba(0,0,0,0.7);
+        }
+
+        .btn-start {
+            padding: 15px 45px;
+            background: linear-gradient(45deg, #2a9d8f, #264653);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-start:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(42, 157, 143, 0.5);
+        }
+
+        /* NỘI DUNG CHI TIẾT */
+        section {
+            padding: 100px 10%;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .content-box { width: 48%; }
+        .image-box { width: 45%; display: flex; flex-direction: column; gap: 20px; }
+        
+        .image-box img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.5s;
+        }
+
+        .image-box img:hover {
+            transform: translateY(-10px);
+        }
+
+        h2.title {
+            font-size: 3rem;
+            color: #2a9d8f;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h2.title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #e9c46a;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        #thanks {
+            text-align: center;
+            padding: 100px 10%;
+            background: #264653;
+            color: white;
+        }
+
+        #thanks h2 { color: #e9c46a; font-size: 2.5rem; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#dialy">Địa lý</a>
+            <a href="#ditich">Di tích</a>
+            <a href="#danhlam">Danh lam</a>
+            <a href="#amthuc">Ẩm thực</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-text">
+            <h2>It's Time to</h2>
+            <h1>TRAVEL</h1>
+            <button class="btn-start" onclick="location.href='#intro'">Khám phá ngay</button>
+        </div>
+    </section>
+
+   <section id="intro" style="display: flex; align-items: center; justify-content: space-between; padding: 100px 10%; gap: 50px; min-height: 90vh;">
+    
+    <div class="content-box" style="flex: 1;">
+        <h2 class="title" style="color: #2a9d8f; font-size: 3rem; margin-bottom: 20px;">QUẢNG TRỊ</h2>
+        <p style="text-align: justify; line-height: 1.8;">
+            Quảng Trị — mảnh đất nằm ở khúc ruột miền Trung đầy nắng gió, nơi mỗi nhành cây, ngọn cỏ đều mang trong mình những câu chuyện lịch sử lay động lòng người...
+            <br><br>
+            Về với đất lửa, thực khách không chỉ được sống lại trong không gian hào hùng của các di tích lịch sử huyền thoại, mà còn được đắm mình vào nhịp sống chậm rãi, chân phương của những con người kiên cường, đôn hậu và giàu nghĩa tình. Quảng Trị là sự giao thoa tuyệt vời giữa chiều sâu văn hóa tâm linh và cảnh sắc thiên nhiên hoang sơ.
+        </p>
+    </div>
+
+    <div class="video-box" style="flex: 0 0 600px; display: flex; justify-content: flex-end;">
+        <video autoplay muted loop playsinline style="width: 100%; height: auto; border-radius: 120px; box-shadow: 0 115px 65px rgba(0,0,0,0.2); object-fit: cover;">
+            <source src="quangtri.mp4" type="video/mp4">
+      
+        </video>
+    </div>
+
+</section>
+
+    <section id="dialy" style="background: #f8f9fa;">
+        <div class="image-box">
+            <img src="dialy.jpg" alt="Bản đồ">
+        </div>
+        <div class="content-box">
+            <h2 class="title">ĐỊA LÝ</h2>
+            <p>Quảng Trị nằm ở 'khúc ruột' miền Trung, nơi hội tụ vẻ đẹp kỳ vĩ giữa núi cao và biển rộng. Phía Tây dựa lưng vào dãy Trường Sơn bạt ngàn với những cung đường đèo hiểm trở, trong khi phía Đông trải dài những bờ biển cát trắng mịn màng.
+
+Vị thế 'tựa sơn hướng hải' độc đáo này không chỉ tạo nên một hệ sinh thái đa dạng mà còn biến Quảng Trị thành cửa ngõ quan trọng trên hành lang kinh tế Đông - Tây, kết nối những mạch máu giao thông xuyên suốt miền Trung.</p>
+        </div>
+    </section>
+<section id="ditich" style="padding: 100px 10%; background: #f4f7f6; min-height: 100vh;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h2 class="title" style="display: inline-block; margin-bottom: 30px;">DI TÍCH LỊCH SỬ</h2>
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <button onclick="showDiTich('thanh-co')" id="btn-thanhco" class="tab-btn active">Thành Cổ Quảng Trị</button>
+            <button onclick="showDiTich('vinh-moc')" id="btn-vinhmoc" class="tab-btn">Địa Đạo Vịnh Mốc</button>
+        </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 0 auto; position: relative;">
+        
+        <div id="content-thanh-co" class="ditich-card active-card">
+            <div class="content-box">
+                <h2 style="color: #264653; font-size: 2.2rem; margin-bottom: 20px;">Thành Cổ Quảng Trị</h2>
+                <p style="text-align: justify; color: #555;">Thành Cổ Quảng Trị không chỉ là một di tích lịch sử, mà còn được coi là 'Nghĩa trang không bia mộ', nơi mỗi tấc đất, nhành cây đều thấm đẫm máu xương của hàng ngàn chiến sĩ trong cuộc chiến 81 ngày đêm rực lửa năm 1972. Đài tưởng niệm trung tâm sừng sững như một nén tâm nhang khổng lồ, kết nối giữa quá khứ bi hùng và hiện tại hòa bình.</p>
+            </div>
+              <div class="image-box">
+            <img src="quangtri.jpg" alt="thanhco">
+        </div>
+        </div>
+
+        <div id="content-vinh-moc" class="ditich-card">
+            <div class="content-box">
+                <h2 style="color: #264653; font-size: 2.2rem; margin-bottom: 20px;">Địa Đạo Vịnh Mốc</h2>
+                <p style="text-align: justify; color: #555;">Địa đạo Vịnh Mốc là một công trình quân sự kỳ vĩ, biểu tượng rực rỡ cho ý chí sinh tồn của con người đất lửa Quảng Trị. Nằm sâu trong lòng đất mẹ, hệ thống 'làng trong đất' này từng là nơi trú ẩn, sinh hoạt và chiến đấu của hàng trăm người dân giữa những trận mưa bom bão đạn tàn khốc của chiến tranh.</p>
+            </div>
+      <div class="image-box" style="flex: 0 0 550px;">
+    <video width="100%" height="auto" controls loop style="border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); max-height: 400px; object-fit: cover;">
+        <source src="diadao.mp4" type="video/mp4">
+    
+    </video>
+</div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Nâng cấp giao diện nút Tab */
+    .tab-btn {
+        padding: 12px 35px;
+        border: 2px solid #2a9d8f;
+        background: white;
+        color: #2a9d8f;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .tab-btn.active {
+        background: #2a9d8f;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(42, 157, 143, 0.3);
+    }
+    .tab-btn:hover:not(.active) {
+        background: #f0fdfa;
+        transform: translateY(-2px);
+    }
+
+    /* Hiệu ứng chuyển card mượt mà */
+    .ditich-card {
+        display: none;
+        align-items: center;
+        gap: 60px;
+        animation: fadeIn 0.8s ease;
+    }
+    .active-card {
+        display: flex;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<script>
+function showDiTich(id) {
+    // 1. Lấy tất cả các phần tử nội dung và nút
+    const tc = document.getElementById('content-thanh-co');
+    const vm = document.getElementById('content-vinh-moc');
+    const btnTc = document.getElementById('btn-thanhco');
+    const btnVm = document.getElementById('btn-vinhmoc');
+
+    // 2. Kiểm tra điều kiện và chuyển đổi hiển thị
+    if (id === 'thanh-co') {
+        tc.classList.add('active-card');
+        vm.classList.remove('active-card');
+        btnTc.classList.add('active');
+        btnVm.classList.remove('active');
+    } else {
+        vm.classList.add('active-card');
+        tc.classList.remove('active-card');
+        btnVm.classList.add('active');
+        btnTc.classList.remove('active');
+    }
+}
+</script>
+
+    <section id="danhlam">
+        <div class="content-box">
+            <h2 class="title">THÁC CHÊNH VÊNH</h2>
+            <p>Viên ngọc hoang sơ ẩn mình giữa đại ngàn Trường Sơn hùng vĩ. Dòng thác trắng xóa đổ xuống giữa núi rừng tạo nên khung cảnh vừa thơ mộng vừa kỳ vĩ, mang lại cảm giác yên bình, thư thái cho bất kỳ ai đặt chân đến.</p>
+        </div>
+        <div class="image-box">
+            <img src="thacchenhvenh.jpg" alt="Thác Chênh Vênh">
+        </div>
+    </section>
+
+    <section id="khesanh" style="background: #f8f9fa;">
+        <div class="image-box">
+            <img src="khesanh.jpg" alt="Khe Sanh">
+        </div>
+        <div class="content-box">
+            <h2 class="title">ĐÈO SA MÙ - KHE SANH</h2>
+            <p>Được mệnh danh là "Đà Lạt của Quảng Trị", Khe Sanh sở hữu khí hậu ôn hòa và những đồi chè, vườn hoa rực rỡ. Đèo Sa Mù mờ ảo trong sương khói là cung đường yêu thích của những tâm hồn ưa khám phá.</p>
+        </div>
+    </section>
+
+    <section id="amthuc">
+        <div class="content-box">
+            <h2 class="title">ẨM THỰC ĐẶC SẮC</h2>
+            <p>Mộc mạc nhưng đậm đà hương vị miền Trung. Đừng quên thưởng thức món <b>BÚN HẾN</b>, <b>BÁNH BỘT LỌC</b>, <b> Cháo bột</b> nóng hổi mang đậm hồn cốt của người dân đất lửa.</p>
+        </div>
+        <div class="image-box">
+            <img src="amthuc.jpg" alt="Ẩm thực Quảng Trị">
+        </div>
+         <div class="image-box">
+            <img src="bun.jpg" alt="Ẩm thực Quảng Trị">
+        </div>
+         <div class="image-box">
+            <img src="banhloc.jpg" alt="Ẩm thực Quảng Trị">
+        </div>
+    </section>
+    <section id="end-video" style="padding: 0; margin-top: 50px; background: #264653;">
+    <div style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; align-items: center; padding: 20px 10px;">
+        <video controls autoplay muted playsinline style="width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-height: 80vh;">
+            <source src="ketthuc.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
+    </div>
+</section>
+
+    <section id="thanks">
+        <h2>THANK YOU</h2>
+        <p>Hẹn gặp lại bạn tại mảnh đất Quảng Trị thân yêu!</p>
+    </section>
+
+</body>
+</html>
